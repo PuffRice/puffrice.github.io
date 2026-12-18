@@ -537,3 +537,49 @@
     width: 15px;
   }
 }
+
+.answers details {
+  border-top: 1px solid #303030;
+}
+.answers summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 1em 0;
+  cursor: pointer;
+  list-style: none;
+  font-size: clamp(19px, 2vw, 32px);
+  letter-spacing: -0.035em;
+}
+.answers summary::-webkit-details-marker {
+  display: none;
+}
+.answers summary::after {
+  content: "+";
+  color: var(--accent);
+}
+.answers details[open] summary::after {
+  content: "−";
+}
+.answers p {
+  max-width: 68ch;
+  line-height: 1.6;
+  margin: 0 0 1.6em;
+}
+.answers a,
+.case-author {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--accent);
+}
+.case-author {
+  display: flex;
+  width: fit-content;
+  margin-bottom: 10px;
+}
+.answers a:hover,
+.case-author:hover {
+  text-decoration: underline;
+}
