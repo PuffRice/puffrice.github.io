@@ -737,7 +737,7 @@ body:has(dialog[open]) {
     font-size: clamp(19px, 5.8vw, 30px);
     width: 90vw;
     position: absolute;
-    top: 50svh;
+    top: min(50svh, 72.5svh - clamp(155px, 40vw, 178px));
     z-index: 3;
     text-shadow: 0 2px 10px black;
   }
@@ -1935,5 +1935,69 @@ footer {
   }
   .stats div {
     letter-spacing: 0.055em;
+  }
+}
+
+.leadership {
+  position: absolute;
+  z-index: 4;
+  right: var(--pad);
+  bottom: max(18%, 110px);
+  margin: 0;
+  font-size: clamp(14px, 1.1vw, 21px);
+  line-height: 1.85;
+  color: #e4e4e4;
+  text-align: right;
+  text-shadow: 0 1px 5px #000, 0 1px 16px #000;
+}
+.leadership span {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: .34em;
+}
+.leadership a {
+  display: inline-flex;
+  align-items: center;
+  gap: .38em;
+  color: white;
+  font-weight: 650;
+}
+.leadership img {
+  box-sizing: border-box;
+  width: 1.42em;
+  height: 1.42em;
+  padding: .27em;
+  border-radius: .26em;
+  background: #2563eb;
+}
+.leadership span + span img {
+  background: #10180c;
+  padding: .08em;
+}
+.leadership a:is(:hover, :focus-visible) {
+  color: var(--accent);
+}
+@media (max-width: 700px) {
+  .leadership {
+    bottom: calc(11.5svh + 72px);
+    font-size: clamp(12px, 3.35vw, 15px);
+    line-height: 1.65;
+  }
+}
+
+@media (max-width: 700px) and (max-height: 609px) {
+  .role {
+    top: 280px;
+    font-size: min(5.8vw, 23px);
+  }
+  .leadership {
+    bottom: 122px;
+  }
+  .dock {
+    bottom: 14px;
+  }
+  .hero-actions {
+    bottom: 78px;
   }
 }
